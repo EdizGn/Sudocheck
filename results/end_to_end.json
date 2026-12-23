@@ -1,0 +1,836 @@
+{
+  "end_to_end": {
+    "cnn | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9987654320987654,
+      "grid_acc": 0.9,
+      "kind_acc": 0.9974048442906575,
+      "solve_rate": 0.975
+    },
+    "cnn | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.987037037037037,
+      "grid_acc": 0.375,
+      "kind_acc": 0.9817901234567902,
+      "solve_rate": 0.975
+    },
+    "cnn | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9104938271604939,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 1.0
+    },
+    "hog_svm | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9925925925925926,
+      "grid_acc": 0.675,
+      "kind_acc": 0.9965397923875432,
+      "solve_rate": 0.875
+    },
+    "hog_svm | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9493827160493827,
+      "grid_acc": 0.05,
+      "kind_acc": 0.9842592592592593,
+      "solve_rate": 0.9
+    },
+    "hog_svm | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.808641975308642,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 0.25
+    },
+    "template_train | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9657407407407408,
+      "grid_acc": 0.225,
+      "kind_acc": 0.9965397923875432,
+      "solve_rate": 0.325
+    },
+    "template_train | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.8256172839506173,
+      "grid_acc": 0.0,
+      "kind_acc": 0.9814814814814815,
+      "solve_rate": 0.325
+    },
+    "template_train | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.7191358024691358,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 0.25
+    },
+    "template_font | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9453703703703704,
+      "grid_acc": 0.15,
+      "kind_acc": 0.9965397923875432,
+      "solve_rate": 0.225
+    },
+    "template_font | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.5564814814814815,
+      "grid_acc": 0.0,
+      "kind_acc": 0.9830246913580247,
+      "solve_rate": 0.15
+    },
+    "template_font | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.654320987654321,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 0.5
+    },
+    "cnn dewarp=off | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9987654320987654,
+      "grid_acc": 0.9,
+      "kind_acc": 0.9974048442906575,
+      "solve_rate": 0.975
+    },
+    "cnn dewarp=off | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9864197530864197,
+      "grid_acc": 0.35,
+      "kind_acc": 0.9811728395061728,
+      "solve_rate": 0.975
+    },
+    "cnn dewarp=off | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9104938271604939,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 1.0
+    },
+    "cnn dewarp=always | v2_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9981481481481481,
+      "grid_acc": 0.9,
+      "kind_acc": 0.9965397923875432,
+      "solve_rate": 0.95
+    },
+    "cnn dewarp=always | v2_mixed_test": {
+      "n": 40,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9907407407407407,
+      "grid_acc": 0.55,
+      "kind_acc": 0.9858024691358025,
+      "solve_rate": 1.0
+    },
+    "cnn dewarp=always | mixed_natural": {
+      "n": 4,
+      "detection_rate": 1.0,
+      "cell_acc": 0.9197530864197531,
+      "grid_acc": 0.0,
+      "kind_acc": NaN,
+      "solve_rate": 1.0
+    }
+  },
+  "speed": {},
+  "per_image": {
+    "v2_test": [
+      {
+        "name": "image1005.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 2221.1755999996967
+      },
+      {
+        "name": "image1009.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 679.5310999987123
+      },
+      {
+        "name": "image1019.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 666.6318000006868
+      },
+      {
+        "name": "image1024.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 1,
+        "ms": 917.3501000004762
+      },
+      {
+        "name": "image1041.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 1,
+        "ms": 917.5274000008358
+      },
+      {
+        "name": "image1072.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 869.6517999997013
+      },
+      {
+        "name": "image1073.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 793.2336999983818
+      },
+      {
+        "name": "image1080.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 777.8801999993448
+      },
+      {
+        "name": "image1088.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 615.603000000192
+      },
+      {
+        "name": "image114.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 704.24869999988
+      },
+      {
+        "name": "image117.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 747.2414999992907
+      },
+      {
+        "name": "image120.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 523.371400000542
+      },
+      {
+        "name": "image126.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 539.6295999998983
+      },
+      {
+        "name": "image140.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 535.5264000008901
+      },
+      {
+        "name": "image148.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 501.9148999999743
+      },
+      {
+        "name": "image153.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 537.1534999994765
+      },
+      {
+        "name": "image166.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 569.4867000001977
+      },
+      {
+        "name": "image175.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 702.9889999994339
+      },
+      {
+        "name": "image176.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 694.5940000005066
+      },
+      {
+        "name": "image179.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 624.8610000002373
+      },
+      {
+        "name": "image18.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 556.3261000006605
+      },
+      {
+        "name": "image193.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 546.460699999443
+      },
+      {
+        "name": "image205.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 698.1175000000803
+      },
+      {
+        "name": "image208.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 726.2602999999217
+      },
+      {
+        "name": "image210.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 723.9585000006628
+      },
+      {
+        "name": "image211.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 597.9767999997421
+      },
+      {
+        "name": "image25.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 658.7777999993705
+      },
+      {
+        "name": "image31.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 619.9522000006255
+      },
+      {
+        "name": "image32.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 594.4221000008838
+      },
+      {
+        "name": "image34.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 544.868700000734
+      },
+      {
+        "name": "image35.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 573.4311999985948
+      },
+      {
+        "name": "image39.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 589.4303999994008
+      },
+      {
+        "name": "image46.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 575.0655000010738
+      },
+      {
+        "name": "image47.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 469.4620999998733
+      },
+      {
+        "name": "image50.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 559.2620999996143
+      },
+      {
+        "name": "image51.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 651.1432999996032
+      },
+      {
+        "name": "image73.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": false,
+        "rotation": 0,
+        "ms": 560.5744999993476
+      },
+      {
+        "name": "image83.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 542.7589000009903
+      },
+      {
+        "name": "image85.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 585.2262999997038
+      },
+      {
+        "name": "image91.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 486.48320000029344
+      }
+    ],
+    "v2_mixed_test": [
+      {
+        "name": "image1005.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 918.7891999990825
+      },
+      {
+        "name": "image1009.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1016.0990999993373
+      },
+      {
+        "name": "image1019.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 762.0249000010517
+      },
+      {
+        "name": "image1024.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 867.7327999994304
+      },
+      {
+        "name": "image1041.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 775.0624000000244
+      },
+      {
+        "name": "image1072.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1002.3927999991429
+      },
+      {
+        "name": "image1073.jpg",
+        "found": true,
+        "cell_acc": 0.9629629629629629,
+        "solved": false,
+        "rotation": 0,
+        "ms": 1074.1545999990194
+      },
+      {
+        "name": "image1080.jpg",
+        "found": true,
+        "cell_acc": 0.9629629629629629,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1472.3694999993313
+      },
+      {
+        "name": "image1088.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 811.0158999988926
+      },
+      {
+        "name": "image114.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 777.4034999983996
+      },
+      {
+        "name": "image117.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 755.5533999984618
+      },
+      {
+        "name": "image120.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 643.100900000718
+      },
+      {
+        "name": "image126.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 675.5865999984962
+      },
+      {
+        "name": "image140.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 696.6419000000315
+      },
+      {
+        "name": "image148.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 689.9088999998639
+      },
+      {
+        "name": "image153.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 650.3568000007363
+      },
+      {
+        "name": "image166.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 652.1540000012465
+      },
+      {
+        "name": "image175.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 730.5734000001394
+      },
+      {
+        "name": "image176.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 809.0597000009438
+      },
+      {
+        "name": "image179.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 677.1788000005472
+      },
+      {
+        "name": "image18.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 717.4463000010292
+      },
+      {
+        "name": "image193.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 760.5585000001156
+      },
+      {
+        "name": "image205.jpg",
+        "found": true,
+        "cell_acc": 0.9506172839506173,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1138.211699999374
+      },
+      {
+        "name": "image208.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 814.0146000005188
+      },
+      {
+        "name": "image210.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 863.8664000009157
+      },
+      {
+        "name": "image211.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 868.4450999990077
+      },
+      {
+        "name": "image25.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1007.860100000471
+      },
+      {
+        "name": "image31.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1005.1075999999739
+      },
+      {
+        "name": "image32.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 743.2212999992771
+      },
+      {
+        "name": "image34.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 692.809699999998
+      },
+      {
+        "name": "image35.jpg",
+        "found": true,
+        "cell_acc": 0.9506172839506173,
+        "solved": true,
+        "rotation": 0,
+        "ms": 775.3277000010712
+      },
+      {
+        "name": "image39.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 921.907399999327
+      },
+      {
+        "name": "image46.jpg",
+        "found": true,
+        "cell_acc": 1.0,
+        "solved": true,
+        "rotation": 0,
+        "ms": 724.0545999993628
+      },
+      {
+        "name": "image47.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 706.9586999987223
+      },
+      {
+        "name": "image50.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 780.0719999995636
+      },
+      {
+        "name": "image51.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 854.613800000152
+      },
+      {
+        "name": "image73.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 808.4068000007392
+      },
+      {
+        "name": "image83.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 772.4493999994593
+      },
+      {
+        "name": "image85.jpg",
+        "found": true,
+        "cell_acc": 0.9753086419753086,
+        "solved": true,
+        "rotation": 0,
+        "ms": 817.7680000007967
+      },
+      {
+        "name": "image91.jpg",
+        "found": true,
+        "cell_acc": 0.9876543209876543,
+        "solved": true,
+        "rotation": 0,
+        "ms": 751.0996000000887
+      }
+    ],
+    "mixed_natural": [
+      {
+        "name": "image2002.jpg",
+        "found": true,
+        "cell_acc": 0.9382716049382716,
+        "solved": true,
+        "rotation": 1,
+        "ms": 1408.8637000004383
+      },
+      {
+        "name": "image2003.jpg",
+        "found": true,
+        "cell_acc": 0.8888888888888888,
+        "solved": true,
+        "rotation": 0,
+        "ms": 1255.520599999727
+      },
+      {
+        "name": "image2004.jpg",
+        "found": true,
+        "cell_acc": 0.9259259259259259,
+        "solved": true,
+        "rotation": 1,
+        "ms": 1290.2107000008982
+      },
+      {
+        "name": "image2005.jpg",
+        "found": true,
+        "cell_acc": 0.8888888888888888,
+        "solved": true,
+        "rotation": 1,
+        "ms": 1152.6910000011412
+      }
+    ]
+  },
+  "verification": {
+    "planted_errors": 240,
+    "precision": 0.7862068965517242,
+    "recall": 0.95,
+    "accuracy": 0.9644913627639156,
+    "f1": 0.8603773584905661
+  }
+}

@@ -1,0 +1,32 @@
+training digits: 17444 (printed 9237, handwritten 8207)
+template_font: 216 templates
+template_train fit 0.7s
+hog_svm fit 290.0s
+  epoch 1/12 loss 1.3321
+  epoch 2/12 loss 0.5947
+  epoch 3/12 loss 0.4435
+  epoch 4/12 loss 0.3797
+  epoch 5/12 loss 0.3131
+  epoch 6/12 loss 0.2640
+  epoch 7/12 loss 0.2326
+  epoch 8/12 loss 0.2122
+  epoch 9/12 loss 0.1758
+  epoch 10/12 loss 0.1558
+  epoch 11/12 loss 0.1428
+  epoch 12/12 loss 0.1379
+cnn fit 677.0s
+kind svm fit 316.9s
+
+== v2_test (printed): 40 grids, 1154 detected digits
+template_font    digit 0.9081  printed 0.9081  hand None  cell 0.9667  grid 0.250  0.028 ms/digit
+template_train   digit 0.9480  printed 0.9480  hand None  cell 0.9809  grid 0.425  0.017 ms/digit
+hog_svm          digit 0.9939  printed 0.9939  hand None  cell 0.9972  grid 0.900  17.165 ms/digit
+cnn              digit 0.9991  printed 0.9991  hand None  cell 0.9991  grid 0.925  0.664 ms/digit
+
+== v2_mixed_test (printed+handwritten): 40 grids, 3113 detected digits
+template_font    digit 0.5606  printed 0.8634  hand 0.3904  cell 0.5386  grid 0.000  0.017 ms/digit
+template_train   digit 0.8294  printed 0.9170  hand 0.7802  cell 0.7969  grid 0.000  0.014 ms/digit
+hog_svm          digit 0.9438  printed 0.9750  hand 0.9262  cell 0.9068  grid 0.025  17.340 ms/digit
+cnn              digit 0.9778  printed 0.9839  hand 0.9744  cell 0.9395  grid 0.350  0.729 ms/digit
+kind classifier hog+colour svm   acc 0.9804
+kind classifier cnn kind head    acc 0.9827

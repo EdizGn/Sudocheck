@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# veri seti (~836 MB) ve ondan uretilen hucreler: README'deki git clone + scripts/build_cells.py
+data/
+
+# buyuk SVM modelleri (59 MB + 38 MB): scripts/train.py ile yeniden uretilir
+models/hog_svm.pkl
+models/kind_svm.pkl
+
+# yerel gunlukler (makineye ozgu yollar icerebilir)
+results/*.log
+!results/robustness.log

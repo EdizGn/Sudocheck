@@ -1,0 +1,22 @@
+samples 78
+{"condition": "clean", "level": 0, "detection_rate": 1.0, "cell_acc": 0.9927192149414373, "grid_acc": 0.6282051282051282, "no_illum": {"detection_rate": 0.9487179487179487, "cell_acc": 0.9094650205761318, "grid_acc": 0.2948717948717949}, "no_dewarp": {"detection_rate": 1.0, "cell_acc": 0.9924026590693259, "grid_acc": 0.6153846153846154}}
+{"condition": "dark", "level": 0.5, "detection_rate": 1.0, "cell_acc": 0.9914529914529914, "grid_acc": 0.6153846153846154, "no_illum": {"detection_rate": 0.717948717948718, "cell_acc": 0.5517568850902185, "grid_acc": 0.11538461538461539}}
+{"condition": "dark", "level": 0.3, "detection_rate": 1.0, "cell_acc": 0.9912947135169358, "grid_acc": 0.5897435897435898, "no_illum": {"detection_rate": 0.34615384615384615, "cell_acc": 0.3271604938271605, "grid_acc": 0.10256410256410256}}
+{"condition": "overexposed", "level": 1.5, "detection_rate": 0.9615384615384616, "cell_acc": 0.9393795504906617, "grid_acc": 0.4230769230769231, "no_illum": {"detection_rate": 0.8461538461538461, "cell_acc": 0.8762266540044313, "grid_acc": 0.3717948717948718}}
+{"condition": "shadow", "level": 0.4, "detection_rate": 0.9871794871794872, "cell_acc": 0.9819563152896487, "grid_acc": 0.6282051282051282, "no_illum": {"detection_rate": 0.8589743589743589, "cell_acc": 0.7701804368471036, "grid_acc": 0.1794871794871795}}
+{"condition": "shadow", "level": 0.6, "detection_rate": 0.9743589743589743, "cell_acc": 0.968819246597024, "grid_acc": 0.6282051282051282, "no_illum": {"detection_rate": 0.7051282051282052, "cell_acc": 0.6533713200379869, "grid_acc": 0.14102564102564102}}
+{"condition": "shadow", "level": 0.8, "detection_rate": 0.8717948717948718, "cell_acc": 0.8702120924343146, "grid_acc": 0.5512820512820513, "no_illum": {"detection_rate": 0.38461538461538464, "cell_acc": 0.44333649889205445, "grid_acc": 0.0641025641025641}}
+{"condition": "gradient", "level": 0.5, "detection_rate": 1.0, "cell_acc": 0.99335232668566, "grid_acc": 0.6666666666666666, "no_illum": {"detection_rate": 0.7948717948717948, "cell_acc": 0.7266540044317823, "grid_acc": 0.20512820512820512}}
+{"condition": "gradient", "level": 0.75, "detection_rate": 0.9871794871794872, "cell_acc": 0.9805318138651472, "grid_acc": 0.6153846153846154, "no_illum": {"detection_rate": 0.717948717948718, "cell_acc": 0.6525799303577078, "grid_acc": 0.16666666666666666}}
+{"condition": "gaussian blur sigma", "level": 1, "detection_rate": 1.0, "cell_acc": 0.9922443811332698, "grid_acc": 0.6538461538461539}
+{"condition": "gaussian blur sigma", "level": 2, "detection_rate": 0.9871794871794872, "cell_acc": 0.9756251978474202, "grid_acc": 0.5256410256410257}
+{"condition": "gaussian blur sigma", "level": 3, "detection_rate": 0.9871794871794872, "cell_acc": 0.9571066793289011, "grid_acc": 0.44871794871794873}
+{"condition": "gaussian blur sigma", "level": 4, "detection_rate": 0.9871794871794872, "cell_acc": 0.8803418803418805, "grid_acc": 0.2564102564102564}
+{"condition": "motion blur px", "level": 8, "detection_rate": 1.0, "cell_acc": 0.9879708768597655, "grid_acc": 0.5384615384615384}
+{"condition": "motion blur px", "level": 16, "detection_rate": 0.8846153846153846, "cell_acc": 0.7682811016144349, "grid_acc": 0.0641025641025641}
+{"condition": "motion blur px", "level": 24, "detection_rate": 0.4230769230769231, "cell_acc": 0.33871478315922743, "grid_acc": 0.0}
+{"condition": "noise sigma", "level": 10, "detection_rate": 1.0, "cell_acc": 0.992719214941437, "grid_acc": 0.6538461538461539}
+{"condition": "noise sigma", "level": 25, "detection_rate": 0.9743589743589743, "cell_acc": 0.9453941120607786, "grid_acc": 0.23076923076923078}
+{"condition": "noise sigma", "level": 40, "detection_rate": 0.9743589743589743, "cell_acc": 0.8453624564735674, "grid_acc": 0.08974358974358974}
+{"condition": "tilt deg", "level": 15, "detection_rate": 0.9743589743589743, "cell_acc": 0.9729344729344729, "grid_acc": 0.6666666666666666, "no_dewarp": {"detection_rate": 0.9743589743589743, "cell_acc": 0.971668249446027, "grid_acc": 0.6538461538461539}}
+{"condition": "tilt deg", "level": 30, "detection_rate": 0.9743589743589743, "cell_acc": 0.9721430832541944, "grid_acc": 0.5, "no_dewarp": {"detection_rate": 0.9743589743589743, "cell_acc": 0.9697689142133586, "grid_acc": 0.47435897435897434}}

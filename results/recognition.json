@@ -1,0 +1,82 @@
+{
+  "v2_test (printed)": [
+    {
+      "method": "template_font",
+      "digit_acc": 0.9081455805892548,
+      "printed_acc": 0.9081455805892548,
+      "handwritten_acc": null,
+      "cell_acc": 0.9666666666666667,
+      "grid_acc": 0.25,
+      "ms_per_digit": 0.027615854603785576
+    },
+    {
+      "method": "template_train",
+      "digit_acc": 0.9480069324090121,
+      "printed_acc": 0.9480069324090121,
+      "handwritten_acc": null,
+      "cell_acc": 0.9808641975308642,
+      "grid_acc": 0.425,
+      "ms_per_digit": 0.01707957150411358
+    },
+    {
+      "method": "hog_svm",
+      "digit_acc": 0.9939341421143848,
+      "printed_acc": 0.9939341421143848,
+      "handwritten_acc": null,
+      "cell_acc": 0.9972222222222222,
+      "grid_acc": 0.9,
+      "ms_per_digit": 17.164671235109324
+    },
+    {
+      "method": "cnn",
+      "digit_acc": 0.9991334488734835,
+      "printed_acc": 0.9991334488734835,
+      "handwritten_acc": null,
+      "cell_acc": 0.9990740740740741,
+      "grid_acc": 0.925,
+      "ms_per_digit": 0.6643118436869551
+    }
+  ],
+  "v2_mixed_test (printed+handwritten)": [
+    {
+      "method": "template_font",
+      "digit_acc": 0.5605525216832637,
+      "printed_acc": 0.8633928571428572,
+      "handwritten_acc": 0.39036628198695433,
+      "cell_acc": 0.5385802469135802,
+      "grid_acc": 0.0,
+      "ms_per_digit": 0.016803416721774114
+    },
+    {
+      "method": "template_train",
+      "digit_acc": 0.8294249919691615,
+      "printed_acc": 0.9169642857142857,
+      "handwritten_acc": 0.7802308078273958,
+      "cell_acc": 0.7969135802469136,
+      "grid_acc": 0.0,
+      "ms_per_digit": 0.013698460854329061
+    },
+    {
+      "method": "hog_svm",
+      "digit_acc": 0.943784131063283,
+      "printed_acc": 0.975,
+      "handwritten_acc": 0.9262418464626192,
+      "cell_acc": 0.9067901234567901,
+      "grid_acc": 0.025,
+      "ms_per_digit": 17.34001667906225
+    },
+    {
+      "method": "cnn",
+      "digit_acc": 0.9778348859620944,
+      "printed_acc": 0.9839285714285714,
+      "handwritten_acc": 0.9744104365278474,
+      "cell_acc": 0.9395061728395062,
+      "grid_acc": 0.35,
+      "ms_per_digit": 0.7293259565216761
+    }
+  ],
+  "kind": {
+    "hog+colour svm": 0.9804047542563443,
+    "cnn kind head": 0.982653389013813
+  }
+}

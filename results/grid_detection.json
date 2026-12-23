@@ -1,0 +1,389 @@
+{
+  "n_images": 199,
+  "rows": [
+    {
+      "illumination": "none",
+      "threshold": "otsu",
+      "method": "contour",
+      "detection_rate": 0.21105527638190955,
+      "corner_error_pct": 0.9980246648192406,
+      "ms_per_image": 29.74595929656939
+    },
+    {
+      "illumination": "none",
+      "threshold": "otsu",
+      "method": "hough",
+      "detection_rate": 0.1407035175879397,
+      "corner_error_pct": 0.9714987778237888,
+      "ms_per_image": 453.29732663322375
+    },
+    {
+      "illumination": "none",
+      "threshold": "otsu",
+      "method": "auto",
+      "detection_rate": 0.25125628140703515,
+      "corner_error_pct": 1.0330747970938683,
+      "ms_per_image": 477.1644391960685
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_mean",
+      "method": "contour",
+      "detection_rate": 0.964824120603015,
+      "corner_error_pct": 0.9254292791398863,
+      "ms_per_image": 35.97015175880037
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_mean",
+      "method": "hough",
+      "detection_rate": 0.9396984924623115,
+      "corner_error_pct": 1.1684131204763197,
+      "ms_per_image": 376.6745743718476
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_mean",
+      "method": "auto",
+      "detection_rate": 0.9949748743718593,
+      "corner_error_pct": 1.0472113595466421,
+      "ms_per_image": 406.17415628140185
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_gaussian",
+      "method": "contour",
+      "detection_rate": 0.7236180904522613,
+      "corner_error_pct": 0.952887143732773,
+      "ms_per_image": 33.785669346725264
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_gaussian",
+      "method": "hough",
+      "detection_rate": 0.5778894472361809,
+      "corner_error_pct": 1.1076168937527615,
+      "ms_per_image": 236.94684170850587
+    },
+    {
+      "illumination": "none",
+      "threshold": "adaptive_gaussian",
+      "method": "auto",
+      "detection_rate": 0.7185929648241206,
+      "corner_error_pct": 1.016091456780067,
+      "ms_per_image": 260.5053201004784
+    },
+    {
+      "illumination": "none",
+      "threshold": "sauvola",
+      "method": "contour",
+      "detection_rate": 0.9798994974874372,
+      "corner_error_pct": 0.7830946755714906,
+      "ms_per_image": 68.50621306531691
+    },
+    {
+      "illumination": "none",
+      "threshold": "sauvola",
+      "method": "hough",
+      "detection_rate": 0.9195979899497487,
+      "corner_error_pct": 1.2704318604671239,
+      "ms_per_image": 471.1537979898945
+    },
+    {
+      "illumination": "none",
+      "threshold": "sauvola",
+      "method": "auto",
+      "detection_rate": 0.9748743718592965,
+      "corner_error_pct": 0.9322101450765256,
+      "ms_per_image": 499.6986005024649
+    },
+    {
+      "illumination": "divide",
+      "threshold": "otsu",
+      "method": "contour",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.8532120405417408,
+      "ms_per_image": 43.927721105593726
+    },
+    {
+      "illumination": "divide",
+      "threshold": "otsu",
+      "method": "hough",
+      "detection_rate": 0.6834170854271356,
+      "corner_error_pct": 1.3215603716671467,
+      "ms_per_image": 379.0059658291266
+    },
+    {
+      "illumination": "divide",
+      "threshold": "otsu",
+      "method": "auto",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.9760830909165029,
+      "ms_per_image": 405.3319939698965
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_mean",
+      "method": "contour",
+      "detection_rate": 0.9949748743718593,
+      "corner_error_pct": 0.8179007449535408,
+      "ms_per_image": 47.46809095475364
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_mean",
+      "method": "hough",
+      "detection_rate": 0.9296482412060302,
+      "corner_error_pct": 1.19921480457525,
+      "ms_per_image": 436.98426130651393
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_mean",
+      "method": "auto",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.96694068209774,
+      "ms_per_image": 466.69504070347494
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_gaussian",
+      "method": "contour",
+      "detection_rate": 0.914572864321608,
+      "corner_error_pct": 0.9355773908587602,
+      "ms_per_image": 52.6953874372357
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_gaussian",
+      "method": "hough",
+      "detection_rate": 0.9095477386934674,
+      "corner_error_pct": 1.1568764886144776,
+      "ms_per_image": 358.8529889447085
+    },
+    {
+      "illumination": "divide",
+      "threshold": "adaptive_gaussian",
+      "method": "auto",
+      "detection_rate": 0.9698492462311558,
+      "corner_error_pct": 1.055627721887796,
+      "ms_per_image": 389.1438879397342
+    },
+    {
+      "illumination": "divide",
+      "threshold": "sauvola",
+      "method": "contour",
+      "detection_rate": 0.9949748743718593,
+      "corner_error_pct": 0.7766146694469933,
+      "ms_per_image": 81.33541155782393
+    },
+    {
+      "illumination": "divide",
+      "threshold": "sauvola",
+      "method": "hough",
+      "detection_rate": 0.9095477386934674,
+      "corner_error_pct": 1.270592739321909,
+      "ms_per_image": 482.595924120628
+    },
+    {
+      "illumination": "divide",
+      "threshold": "sauvola",
+      "method": "auto",
+      "detection_rate": 0.9748743718592965,
+      "corner_error_pct": 0.9382109291774711,
+      "ms_per_image": 511.6663743719023
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "otsu",
+      "method": "contour",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.8394521573170792,
+      "ms_per_image": 33.99042512561968
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "otsu",
+      "method": "hough",
+      "detection_rate": 0.7537688442211056,
+      "corner_error_pct": 1.3784791598717372,
+      "ms_per_image": 371.3901437185447
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "otsu",
+      "method": "auto",
+      "detection_rate": 0.9849246231155779,
+      "corner_error_pct": 0.9553955578986479,
+      "ms_per_image": 395.723464321597
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_mean",
+      "method": "contour",
+      "detection_rate": 0.9949748743718593,
+      "corner_error_pct": 0.7899835407733917,
+      "ms_per_image": 41.36552864320175
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_mean",
+      "method": "hough",
+      "detection_rate": 0.9447236180904522,
+      "corner_error_pct": 1.1947506368952863,
+      "ms_per_image": 455.2441155779048
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_mean",
+      "method": "auto",
+      "detection_rate": 1.0,
+      "corner_error_pct": 0.9157004886536143,
+      "ms_per_image": 485.8421296482342
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_gaussian",
+      "method": "contour",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.8898926372758023,
+      "ms_per_image": 43.39388793963754
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_gaussian",
+      "method": "hough",
+      "detection_rate": 0.9396984924623115,
+      "corner_error_pct": 1.1731222393040988,
+      "ms_per_image": 399.83764271353755
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "adaptive_gaussian",
+      "method": "auto",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 1.0293830136205944,
+      "ms_per_image": 428.8724628140013
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "sauvola",
+      "method": "contour",
+      "detection_rate": 0.9899497487437185,
+      "corner_error_pct": 0.746292231803013,
+      "ms_per_image": 72.08937487436043
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "sauvola",
+      "method": "hough",
+      "detection_rate": 0.9045226130653267,
+      "corner_error_pct": 1.303769693358077,
+      "ms_per_image": 486.8674241205823
+    },
+    {
+      "illumination": "tophat",
+      "threshold": "sauvola",
+      "method": "auto",
+      "detection_rate": 0.9798994974874372,
+      "corner_error_pct": 0.932366242317053,
+      "ms_per_image": 515.7820658291232
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "otsu",
+      "method": "contour",
+      "detection_rate": 0.5628140703517588,
+      "corner_error_pct": 0.9839845148048231,
+      "ms_per_image": 35.39889949746766
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "otsu",
+      "method": "hough",
+      "detection_rate": 0.678391959798995,
+      "corner_error_pct": 1.370952926852085,
+      "ms_per_image": 530.6351020101112
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "otsu",
+      "method": "auto",
+      "detection_rate": 0.8492462311557789,
+      "corner_error_pct": 1.1163798366072615,
+      "ms_per_image": 558.9015849246612
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_mean",
+      "method": "contour",
+      "detection_rate": 0.9748743718592965,
+      "corner_error_pct": 0.7802707436158485,
+      "ms_per_image": 40.83052613065258
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_mean",
+      "method": "hough",
+      "detection_rate": 0.9246231155778895,
+      "corner_error_pct": 1.2132484764670548,
+      "ms_per_image": 486.9308075376649
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_mean",
+      "method": "auto",
+      "detection_rate": 0.9798994974874372,
+      "corner_error_pct": 0.9132751220311874,
+      "ms_per_image": 519.5630331658111
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_gaussian",
+      "method": "contour",
+      "detection_rate": 0.9849246231155779,
+      "corner_error_pct": 0.8956225534178772,
+      "ms_per_image": 39.57464673367121
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_gaussian",
+      "method": "hough",
+      "detection_rate": 0.9346733668341709,
+      "corner_error_pct": 1.1803277420901483,
+      "ms_per_image": 408.6274020100105
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "adaptive_gaussian",
+      "method": "auto",
+      "detection_rate": 0.9798994974874372,
+      "corner_error_pct": 0.999689049140001,
+      "ms_per_image": 436.8997693466979
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "sauvola",
+      "method": "contour",
+      "detection_rate": 0.964824120603015,
+      "corner_error_pct": 0.7721189845663806,
+      "ms_per_image": 67.09126180901958
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "sauvola",
+      "method": "hough",
+      "detection_rate": 0.9246231155778895,
+      "corner_error_pct": 1.2863729230897583,
+      "ms_per_image": 541.4730346733655
+    },
+    {
+      "illumination": "clahe",
+      "threshold": "sauvola",
+      "method": "auto",
+      "detection_rate": 0.9698492462311558,
+      "corner_error_pct": 0.943722703450702,
+      "ms_per_image": 571.1364904522426
+    }
+  ]
+}
