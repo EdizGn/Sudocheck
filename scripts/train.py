@@ -1,5 +1,9 @@
 """Train and compare the digit recognisers (template matching, HOG+SVM, CNN) and the
-printed/handwritten classifiers on the extracted cells. Writes models/ and results/recognition.*"""
+printed/handwritten classifiers on the extracted cells. Writes models/ and results/recognition.*
+
+  python scripts/train.py --val     # model selection: every 5th training puzzle is held out
+  python scripts/train.py           # final models on all training puzzles, evaluated on the test set
+"""
 import json
 import os
 import sys
@@ -9,8 +13,10 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from sudoku import dataset  # noqa: E402
 from sudoku import recognizers as R  # noqa: E402
 
+EPOCHS = 12
 DATA = os.path.join(ROOT, "data")
 RES = os.path.join(ROOT, "results")
 
@@ -51,6 +57,42 @@ def evaluate(name, model, test, log):
     return r
 
 
+def fit_timed(model, *data):
+    t = time.time()
+    model.fit(*data)
+    return model, time.time() - t
+
+
+def puzzle_names(splits):
+    """File name of every image index produced by load(splits)."""
+    return np.array([os.path.basename(p) for s in splits for p in dataset.split(s)])
+
+
+def validate(epoch_list=(12, 24)):
+    """Choose the number of CNN epochs on held-out *training* puzzles. The split is by puzzle, since
+    the v2 and the mixed photo of a puzzle share the same printed digits."""
+    from joblib import Parallel, delayed
+    splits = ["v2_train", "v2_mixed_train"]
+    data = load(splits)
+    name = puzzle_names(splits)[data["img"]]
+    held = np.isin(name, np.unique(name)[::5])
+    m = data["present"] & (data["label"] > 0)
+    tr, va = m & ~held, m & held
+    fitted = Parallel(n_jobs=len(epoch_list))(
+        delayed(fit_timed)(R.CNN(epochs=e), *(data[k][tr] for k in ("digits", "label", "kind", "colour")))
+        for e in epoch_list)
+    rows = []
+    for e, (cnn, sec) in zip(epoch_list, fitted):
+        pred, y, kind = cnn.predict(data["digits"][va]), data["label"][va], data["kind"][va]
+        hand = cnn.kind_proba(data["digits"][va], data["colour"][va]) > 0.5
+        rows.append(dict(epochs=e, n=int(va.sum()), printed_acc=float((pred == y)[kind == 1].mean()),
+                         handwritten_acc=float((pred == y)[kind == 2].mean()),
+                         kind_acc=float((hand == (kind == 2)).mean()), fit_seconds=sec))
+        print(rows[-1], flush=True)
+    with open(os.path.join(RES, "validation.json"), "w") as f:
+        json.dump(rows, f, indent=2)
+
+
 def main():
     suffix = "_dw" if "--dewarp" in sys.argv else ""
     os.makedirs(RES, exist_ok=True)
@@ -68,20 +110,18 @@ def main():
     X, y, K, C = train["digits"][m], train["label"][m], train["kind"][m], train["colour"][m]
     log(f"training digits: {len(X)} (printed {np.sum(K == 1)}, handwritten {np.sum(K == 2)})")
 
-    models = []
-    t = time.time(); tm_font = R.TemplateMatcher("font").fit(); log(f"template_font: {len(tm_font.L)} templates")
-    models.append(tm_font)
-    t = time.time(); tm_train = R.TemplateMatcher("train", k=10).fit(X, y); log(f"template_train fit {time.time() - t:.1f}s")
-    models.append(tm_train)
-    t = time.time(); svm = R.HogSvm().fit(X, y); log(f"hog_svm fit {time.time() - t:.1f}s")
-    models.append(svm)
-    t = time.time(); cnn = R.CNN(epochs=12).fit(X, y, K, C, log=log); log(f"cnn fit {time.time() - t:.1f}s")
-    models.append(cnn)
+    from joblib import Parallel, delayed
+    tm_font, tm_train = R.TemplateMatcher("font").fit(), R.TemplateMatcher("train", k=10).fit(X, y)
+    # the SVMs are single-threaded: train both next to the CNN
+    (svm, t_svm), (ksvm, t_kind), (cnn, t_cnn) = Parallel(n_jobs=3)(
+        [delayed(fit_timed)(R.HogSvm(), X, y), delayed(fit_timed)(R.KindSvm(), X, C, K),
+         delayed(fit_timed)(R.CNN(epochs=EPOCHS), X, y, K, C)])
+    log(f"template_font: {len(tm_font.L)} templates; fit times: hog_svm {t_svm:.0f}s "
+        f"({len(svm.clf.support_)} support vectors), kind svm {t_kind:.0f}s, cnn {t_cnn:.0f}s ({EPOCHS} epochs)")
+    models = [tm_font, tm_train, svm, cnn]
     cnn.save(os.path.join(R.MODEL_DIR, "cnn.pt"))
     R.save_pickle(svm, "hog_svm.pkl")
     R.save_pickle(tm_train, "template_train.pkl")
-
-    t = time.time(); ksvm = R.KindSvm().fit(X, C, K); log(f"kind svm fit {time.time() - t:.1f}s")
     R.save_pickle(ksvm, "kind_svm.pkl")
 
     results = {}
@@ -108,4 +148,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    validate() if "--val" in sys.argv else main()

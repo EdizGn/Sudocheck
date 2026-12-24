@@ -2,6 +2,7 @@
 import numpy as np
 
 ALL = 0x3FE  # bits 1..9
+CORRECT, WRONG, UNVERIFIED = 1, -1, 2   # values of check_answers (0 = no answer in the cell)
 
 
 def conflicts(grid):
@@ -23,7 +24,8 @@ def conflicts(grid):
 
 def solve(grid, max_nodes=200000, count_solutions=False):
     """Solve a 9x9 grid (0 = empty). Returns the solved array or None.
-    With count_solutions=True returns (first_solution, number_of_solutions up to 2)."""
+    With count_solutions=True returns (first_solution, number_of_solutions up to 2); the number is
+    -1 when the node budget ran out before the search could tell (so it never claims uniqueness)."""
     g = np.array(grid, dtype=int).reshape(9, 9)
     rows, cols, boxes = [0] * 9, [0] * 9, [0] * 9
     empty = []
@@ -40,9 +42,11 @@ def solve(grid, max_nodes=200000, count_solutions=False):
                 empty.append((r, c))
     sols = []
     nodes = [0]
+    exhausted = [False]
 
     def rec():
         if nodes[0] > max_nodes:
+            exhausted[0] = True
             return True
         if not empty:
             sols.append(g.copy())
@@ -51,7 +55,7 @@ def solve(grid, max_nodes=200000, count_solutions=False):
         best_i, best_m, best_n = -1, 0, 10
         for i, (r, c) in enumerate(empty):
             m = ALL & ~(rows[r] | cols[c] | boxes[3 * (r // 3) + c // 3])
-            n = bin(m).count("1")
+            n = m.bit_count()
             if n < best_n:
                 best_i, best_m, best_n = i, m, n
                 if n <= 1:
@@ -76,7 +80,8 @@ def solve(grid, max_nodes=200000, count_solutions=False):
 
     rec()
     if count_solutions:
-        return (sols[0] if sols else None), len(sols)
+        n = -1 if exhausted[0] and len(sols) < 2 else len(sols)
+        return (sols[0] if sols else None), n
     return sols[0] if sols else None
 
 
@@ -120,22 +125,55 @@ def solve_with_correction(digits, probs, max_fix=2):
     return None, g
 
 
-def check_answers(printed, handwritten, solution, probs=None, tau=0.0):
+def reconcile(givens, answers, solution, probs, hand, min_gain=3, max_suspects=10):
+    """Use the handwritten answers as evidence against a wrong given. One wrong given (a misread
+    digit, or an answer taken for print) can leave exactly one, wrong, solution, which then
+    contradicts many answers at once. Each doubtful given is therefore tentatively turned into an
+    answer or replaced by its second most probable digit; the change is accepted only if the
+    solution stays unique and agrees with at least `min_gain` more answers.
+    Returns (solution, givens, answers), unchanged if there is no better explanation."""
+    def agree(sol, ans):
+        return int(((ans > 0) & (ans == sol)).sum())
+    base = agree(solution, answers)
+    best = (base + min_gain - 1, solution, givens, answers)
+    if (answers > 0).sum() - base < min_gain:
+        return best[1:]
+    cells = [rc for rc in zip(*np.nonzero(givens)) if probs[rc].any()]
+    doubt = {rc: max(float(hand[rc]), 1 - float(probs[rc][givens[rc] - 1])) for rc in cells}
+    for rc in sorted(cells, key=lambda x: -doubt[x])[:max_suspects]:
+        p = probs[rc].copy()
+        p[givens[rc] - 1] = -1
+        for d in (0, int(p.argmax()) + 1):
+            g, a = givens.copy(), answers.copy()
+            g[rc] = d
+            if d == 0:
+                a[rc] = givens[rc]
+            sol, n = solve(g, max_nodes=5000, count_solutions=True)
+            # the moved digit itself does not count as support
+            if n == 1 and agree(sol, answers) > best[0]:
+                best = (agree(sol, answers), sol, g, a)
+    return best[1:]
+
+
+def check_answers(printed, handwritten, solution, probs=None, tau=0.0, unique=True):
     """Compare the user's handwritten digits with the solution.
-    Returns 9x9 array: 0 = no answer, 1 = correct, -1 = wrong.
+    Returns 9x9 array: 0 = no answer, CORRECT (1), WRONG (-1) or UNVERIFIED (2).
+    Without a unique solution an answer can only be refuted, never confirmed: it is WRONG if it
+    breaks the row/column/box rule or makes the givens unsolvable, otherwise UNVERIFIED.
     With probs (9x9x9) and tau > 0 an answer is flagged wrong only if the recogniser gives the
     correct digit a probability below tau, i.e. a hard-to-read answer that could well be the
     correct digit is not reported as a mistake (fewer false alarms, a few more missed errors)."""
     out = np.zeros((9, 9), int)
     hw = np.asarray(handwritten)
-    if solution is None:
-        # no unique solution available: at least flag rule violations
-        full = np.where(hw > 0, hw, printed)
-        bad = conflicts(full)
-        for r in range(9):
-            for c in range(9):
-                if hw[r, c]:
-                    out[r, c] = -1 if (r, c) in bad else 1
+    if solution is None or not unique:
+        bad = conflicts(np.where(hw > 0, hw, printed))
+        for r, c in zip(*np.nonzero(hw)):
+            wrong = (r, c) in bad
+            if not wrong and solution is not None:   # several solutions: does any contain it?
+                g = np.array(printed, int)
+                g[r, c] = hw[r, c]
+                wrong = solve(g, max_nodes=5000, count_solutions=True)[1] == 0
+            out[r, c] = WRONG if wrong else UNVERIFIED
         return out
     m = hw > 0
     out[m] = np.where(hw[m] == solution[m], 1, -1)

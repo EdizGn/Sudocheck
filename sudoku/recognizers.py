@@ -75,6 +75,7 @@ class TemplateMatcher:
             T, L = render_font_digits()
         else:
             T, L = [], []
+            cv2.setRNGSeed(0)                       # k-means++ starts: reproducible templates
             crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 1e-3)
             for d in range(1, 10):
                 Xd = X[y == d].reshape(-1, NORM * NORM).astype(np.float32)
@@ -242,7 +243,8 @@ class CNN:
             log(f"  epoch {ep + 1}/{self.epochs} loss {tot / len(X):.4f}")
         return self
 
-    def _forward(self, X, colour=None):
+    def predict_both(self, X, colour=None):
+        """(digit probabilities, probability of 'handwritten') from a single forward pass."""
         torch, _ = _torch()
         self.net.eval()
         with torch.no_grad():
@@ -254,7 +256,7 @@ class CNN:
     def predict_proba(self, X, colour=None):
         if len(X) == 0:
             return np.zeros((0, 9), np.float32)
-        return self._forward(X, colour)[0]
+        return self.predict_both(X, colour)[0]
 
     def predict(self, X):
         return self.predict_proba(X).argmax(axis=1) + 1
@@ -263,7 +265,7 @@ class CNN:
         """Probability of 'handwritten'."""
         if len(X) == 0:
             return np.zeros(0, np.float32)
-        return self._forward(X, colour)[1]
+        return self.predict_both(X, colour)[1]
 
     def save(self, path):
         torch, _ = _torch()

@@ -10,7 +10,7 @@ from . import grid as G
 from . import recognizers as R
 from .cells import cell_features
 from .preprocess import preprocess
-from .solver import check_answers, solve, solve_with_correction
+from .solver import CORRECT, WRONG, check_answers, reconcile, solve, solve_with_correction
 
 
 @dataclass
@@ -23,9 +23,11 @@ class Result:
     digits: np.ndarray = None         # 9x9 recognised digits (0 = empty)
     kind: np.ndarray = None           # 9x9: 0 empty, 1 printed, 2 handwritten
     probs: np.ndarray = None          # 9x9x9 digit probabilities
+    hand: np.ndarray = None           # 9x9 probability of "handwritten"
     givens: np.ndarray = None         # printed digits after error correction
     solution: np.ndarray = None
-    check: np.ndarray = None          # 9x9: 1 correct answer, -1 wrong answer, 0 none
+    unique: bool = False              # the givens allow exactly one solution
+    check: np.ndarray = None          # 9x9: 0 no answer, 1 correct, -1 wrong, 2 unverified
     times: dict = field(default_factory=dict)
 
 
@@ -83,15 +85,18 @@ class SudokuReader:
         cnn_p = np.zeros((81, 9), np.float32)
         hand = np.zeros(81, np.float32)
         if len(idx):
-            cnn_p[idx] = self.cnn.predict_proba(digits[idx], colour[idx])
+            cnn_p[idx], cnn_hand = self.cnn.predict_both(digits[idx], colour[idx])   # one forward pass
             probs[idx] = cnn_p[idx] if self.rec is self.cnn else self.rec.predict_proba(digits[idx])
             if self.kind_model is not None:
                 hand[idx] = self.kind_model.predict_proba(digits[idx], colour[idx])
             else:
-                hand[idx] = self.cnn.kind_proba(digits[idx], colour[idx])
+                hand[idx] = cnn_hand
         return probs, cnn_p, hand
 
-    def read(self, img, corners=None):
+    def read(self, img, corners=None, rotation=None, solve=True):
+        """Full reading of one image. `corners` skips the detection; `rotation` (0-3) skips the
+        search for the reading orientation when it is already known; solve=False stops after the
+        digits (video, where the puzzle is solved from several readings)."""
         res = Result()
         t0 = time.perf_counter()
         if corners is None:
@@ -117,7 +122,8 @@ class SudokuReader:
         res.times["rectify+cells"] = time.perf_counter() - t1
         t2 = time.perf_counter()
         best = None
-        for k in (range(4) if self.try_rotations else [0]):
+        turns = [rotation] if rotation is not None else range(4) if self.try_rotations else [0]
+        for k in turns:
             d = _rot_cells(digits, k)
             if k:
                 d = np.ascontiguousarray(np.rot90(d, k, axes=(1, 2)))
@@ -132,22 +138,38 @@ class SudokuReader:
         res.rotation = k
         res.rect = np.ascontiguousarray(np.rot90(rect, k))
         res.points = np.ascontiguousarray(np.rot90(points, k, axes=(0, 1)))
-        dig = np.where(pr, probs.argmax(1) + 1, 0)
-        kind = np.where(pr, np.where(hand > 0.5, 2, 1), 0)
-        res.digits, res.kind, res.probs = dig.reshape(9, 9), kind.reshape(9, 9), probs.reshape(9, 9, 9)
         res.times["recognise"] = time.perf_counter() - t2
         t3 = time.perf_counter()
+        self.classify(res, pr.reshape(9, 9), probs.reshape(9, 9, 9), hand.reshape(9, 9))
+        if solve:
+            self.decide(res)
+        res.times["solve"] = time.perf_counter() - t3
+        res.times["total"] = time.perf_counter() - t0
+        return res
+
+    @staticmethod
+    def classify(res, present, probs, hand):
+        """Per-cell evidence -> digit and kind of every cell."""
+        res.digits = np.where(present, probs.argmax(2) + 1, 0)
+        res.kind = np.where(present, np.where(hand > 0.5, 2, 1), 0)
+        res.probs, res.hand = probs, hand
+
+    def decide(self, res):
+        """Digits and kinds -> givens, solution and answer check (fills `res`). Used for a single
+        image and, with the evidence fused over several frames, for video."""
+        probs, hand = res.probs, res.hand
         printed = np.where(res.kind == 1, res.digits, 0)
         hand_d = np.where(res.kind == 2, res.digits, 0)
         sol, givens = solve_with_correction(printed, res.probs)
+        n_sol = 0
+        if sol is not None:
+            _, n_sol = solve(givens, count_solutions=True, max_nodes=100000)
         if sol is not None and hand_d.any():
             # a newspaper puzzle has exactly one solution. If the printed digits allow several,
             # some printed digits were probably taken for handwriting: move the handwritten
             # digits that look most "printed" to the givens until the solution is unique.
-            hp = hand.reshape(9, 9)
-            order = sorted(zip(*np.nonzero(hand_d)), key=lambda rc: hp[rc])
+            order = sorted(zip(*np.nonzero(hand_d)), key=lambda rc: hand[rc])
             g = givens.copy()
-            _, n_sol = solve(g, count_solutions=True, max_nodes=100000)
             for rc in order[:12]:
                 if n_sol == 1:
                     break
@@ -161,13 +183,18 @@ class SudokuReader:
             givens = g
         if sol is None and hand_d.any():
             # the printed/handwritten split may be wrong: try with every digit as a given
-            sol2 = solve(res.digits)
+            sol2, n2 = solve(res.digits, count_solutions=True)
             if sol2 is not None:
-                sol, givens = sol2, printed
-        res.solution, res.givens = sol, givens
-        res.check = check_answers(givens, hand_d, sol, res.probs, tau=self.tau)
-        res.times["solve"] = time.perf_counter() - t3
-        res.times["total"] = time.perf_counter() - t0
+                sol, givens, n_sol = sol2, printed, n2
+        if n_sol == 1 and hand_d.any():
+            sol, givens, moved = reconcile(givens, hand_d, sol, probs, hand)
+            res.kind[(moved > 0) & (hand_d == 0)] = 2
+            hand_d = moved
+        # a printed "digit" that the correction dropped was noise: the cell is really empty, so the
+        # overlay must show the solution digit there
+        res.kind[(res.kind == 1) & (givens == 0)] = 0
+        res.solution, res.givens, res.unique = sol, givens, n_sol == 1
+        res.check = check_answers(givens, hand_d, sol, res.probs, tau=self.tau, unique=res.unique)
         return res
 
 
@@ -182,18 +209,18 @@ def _cell_canvas(res, size=G.WARP, show_solution=True, show_check=True):
         for c in range(9):
             x0, y0 = c * cell, r * cell
             cx, cy = x0 + cell // 2, y0 + cell // 2
-            if show_solution and res.solution is not None and res.kind[r, c] == 0:
+            if show_solution and res.solution is not None and res.unique and res.kind[r, c] == 0:
                 txt = str(int(res.solution[r, c]))
                 (tw, th), _ = cv2.getTextSize(txt, font, 1.2, 3)
                 for img, col in ((canvas, (40, 170, 0)), (alpha, 255)):
                     cv2.putText(img, txt, (cx - tw // 2, cy + th // 2), font, 1.2, col, 3, cv2.LINE_AA)
                 used[r, c] = True
             if show_check and res.kind[r, c] == 2 and res.check[r, c] != 0:
-                ok = res.check[r, c] > 0
-                col = (0, 200, 0) if ok else (0, 0, 255)
+                # green = correct, red = wrong, amber = cannot be verified (no unique solution)
+                col = {CORRECT: (0, 200, 0), WRONG: (0, 0, 255)}.get(int(res.check[r, c]), (0, 190, 255))
                 cv2.rectangle(canvas, (x0 + 3, y0 + 3), (x0 + cell - 4, y0 + cell - 4), col, 3)
                 cv2.rectangle(alpha, (x0 + 3, y0 + 3), (x0 + cell - 4, y0 + cell - 4), 200, 3)
-                if not ok and res.solution is not None:
+                if res.check[r, c] == WRONG and res.solution is not None and res.unique:
                     txt = str(int(res.solution[r, c]))
                     for img, cc in ((canvas, (0, 0, 255)), (alpha, 255)):
                         cv2.putText(img, txt, (x0 + cell - 17, y0 + 16), font, 0.5, cc, 2, cv2.LINE_AA)

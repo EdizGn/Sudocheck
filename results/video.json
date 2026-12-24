@@ -1,0 +1,374 @@
+{
+  "puzzles": 16,
+  "frames": 1600,
+  "summary": {
+    "last_solved_reading": {
+      "grid_found": 0.869375,
+      "correct_solution": 0.529375,
+      "wrong_solution": 0.018125,
+      "cell_acc": 0.8100576013348599,
+      "false_alarms": 0.16932087842749954
+    },
+    "fused_readings": {
+      "grid_found": 0.869375,
+      "correct_solution": 0.72625,
+      "wrong_solution": 0.046875,
+      "cell_acc": 0.9168286426853405,
+      "false_alarms": 0.05581388968903886
+    }
+  },
+  "per_video": [
+    {
+      "name": "image1005.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 92,
+        "solved": 91,
+        "wrong": 0,
+        "digits": 7183,
+        "cells": 7452,
+        "false_alarms": 31,
+        "answers": 5336
+      },
+      "fused_readings": {
+        "found": 92,
+        "solved": 92,
+        "wrong": 0,
+        "digits": 7340,
+        "cells": 7452,
+        "false_alarms": 0,
+        "answers": 5336
+      }
+    },
+    {
+      "name": "image1019.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 89,
+        "solved": 89,
+        "wrong": 0,
+        "digits": 7086,
+        "cells": 7209,
+        "false_alarms": 15,
+        "answers": 4272
+      },
+      "fused_readings": {
+        "found": 89,
+        "solved": 89,
+        "wrong": 0,
+        "digits": 7120,
+        "cells": 7209,
+        "false_alarms": 0,
+        "answers": 4272
+      }
+    },
+    {
+      "name": "image1041.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 97,
+        "solved": 50,
+        "wrong": 0,
+        "digits": 5321,
+        "cells": 7857,
+        "false_alarms": 1142,
+        "answers": 5141
+      },
+      "fused_readings": {
+        "found": 97,
+        "solved": 77,
+        "wrong": 0,
+        "digits": 6626,
+        "cells": 7857,
+        "false_alarms": 513,
+        "answers": 5141
+      }
+    },
+    {
+      "name": "image1073.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 90,
+        "solved": 66,
+        "wrong": 0,
+        "digits": 6940,
+        "cells": 7290,
+        "false_alarms": 226,
+        "answers": 4680
+      },
+      "fused_readings": {
+        "found": 90,
+        "solved": 85,
+        "wrong": 0,
+        "digits": 7079,
+        "cells": 7290,
+        "false_alarms": 20,
+        "answers": 4680
+      }
+    },
+    {
+      "name": "image1088.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 72,
+        "solved": 37,
+        "wrong": 4,
+        "digits": 4738,
+        "cells": 5832,
+        "false_alarms": 690,
+        "answers": 3816
+      },
+      "fused_readings": {
+        "found": 72,
+        "solved": 59,
+        "wrong": 0,
+        "digits": 4772,
+        "cells": 5832,
+        "false_alarms": 291,
+        "answers": 3816
+      }
+    },
+    {
+      "name": "image117.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 87,
+        "solved": 72,
+        "wrong": 0,
+        "digits": 6747,
+        "cells": 7047,
+        "false_alarms": 353,
+        "answers": 4176
+      },
+      "fused_readings": {
+        "found": 87,
+        "solved": 87,
+        "wrong": 0,
+        "digits": 6945,
+        "cells": 7047,
+        "false_alarms": 0,
+        "answers": 4176
+      }
+    },
+    {
+      "name": "image126.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 83,
+        "solved": 30,
+        "wrong": 0,
+        "digits": 5885,
+        "cells": 6723,
+        "false_alarms": 859,
+        "answers": 4565
+      },
+      "fused_readings": {
+        "found": 83,
+        "solved": 0,
+        "wrong": 75,
+        "digits": 6519,
+        "cells": 6723,
+        "false_alarms": 556,
+        "answers": 4565
+      }
+    },
+    {
+      "name": "image148.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 99,
+        "solved": 45,
+        "wrong": 5,
+        "digits": 5952,
+        "cells": 8019,
+        "false_alarms": 1461,
+        "answers": 5445
+      },
+      "fused_readings": {
+        "found": 99,
+        "solved": 99,
+        "wrong": 0,
+        "digits": 7900,
+        "cells": 8019,
+        "false_alarms": 5,
+        "answers": 5445
+      }
+    },
+    {
+      "name": "image166.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 99,
+        "solved": 54,
+        "wrong": 0,
+        "digits": 6671,
+        "cells": 8019,
+        "false_alarms": 965,
+        "answers": 5049
+      },
+      "fused_readings": {
+        "found": 99,
+        "solved": 99,
+        "wrong": 0,
+        "digits": 7870,
+        "cells": 8019,
+        "false_alarms": 0,
+        "answers": 5049
+      }
+    },
+    {
+      "name": "image176.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 82,
+        "solved": 43,
+        "wrong": 0,
+        "digits": 5471,
+        "cells": 6642,
+        "false_alarms": 903,
+        "answers": 3854
+      },
+      "fused_readings": {
+        "found": 82,
+        "solved": 68,
+        "wrong": 0,
+        "digits": 6338,
+        "cells": 6642,
+        "false_alarms": 154,
+        "answers": 3854
+      }
+    },
+    {
+      "name": "image18.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 100,
+        "solved": 50,
+        "wrong": 15,
+        "digits": 6975,
+        "cells": 8100,
+        "false_alarms": 1040,
+        "answers": 5300
+      },
+      "fused_readings": {
+        "found": 100,
+        "solved": 100,
+        "wrong": 0,
+        "digits": 7895,
+        "cells": 8100,
+        "false_alarms": 0,
+        "answers": 5300
+      }
+    },
+    {
+      "name": "image205.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 92,
+        "solved": 87,
+        "wrong": 0,
+        "digits": 6922,
+        "cells": 7452,
+        "false_alarms": 261,
+        "answers": 4324
+      },
+      "fused_readings": {
+        "found": 92,
+        "solved": 92,
+        "wrong": 0,
+        "digits": 7093,
+        "cells": 7452,
+        "false_alarms": 67,
+        "answers": 4324
+      }
+    },
+    {
+      "name": "image210.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 86,
+        "solved": 77,
+        "wrong": 0,
+        "digits": 5780,
+        "cells": 6966,
+        "false_alarms": 272,
+        "answers": 4988
+      },
+      "fused_readings": {
+        "found": 86,
+        "solved": 86,
+        "wrong": 0,
+        "digits": 6832,
+        "cells": 6966,
+        "false_alarms": 0,
+        "answers": 4988
+      }
+    },
+    {
+      "name": "image25.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 63,
+        "solved": 0,
+        "wrong": 0,
+        "digits": 539,
+        "cells": 5103,
+        "false_alarms": 1571,
+        "answers": 3465
+      },
+      "fused_readings": {
+        "found": 63,
+        "solved": 0,
+        "wrong": 0,
+        "digits": 485,
+        "cells": 5103,
+        "false_alarms": 1811,
+        "answers": 3465
+      }
+    },
+    {
+      "name": "image32.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 77,
+        "solved": 42,
+        "wrong": 0,
+        "digits": 4883,
+        "cells": 6237,
+        "false_alarms": 667,
+        "answers": 3927
+      },
+      "fused_readings": {
+        "found": 77,
+        "solved": 77,
+        "wrong": 0,
+        "digits": 6153,
+        "cells": 6237,
+        "false_alarms": 0,
+        "answers": 3927
+      }
+    },
+    {
+      "name": "image35.jpg",
+      "frames": 100,
+      "last_solved_reading": {
+        "found": 83,
+        "solved": 14,
+        "wrong": 5,
+        "digits": 4177,
+        "cells": 6723,
+        "false_alarms": 1888,
+        "answers": 4565
+      },
+      "fused_readings": {
+        "found": 83,
+        "solved": 52,
+        "wrong": 0,
+        "digits": 6333,
+        "cells": 6723,
+        "false_alarms": 652,
+        "answers": 4565
+      }
+    }
+  ]
+}

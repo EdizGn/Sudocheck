@@ -15,9 +15,8 @@ from sudoku import dataset  # noqa: E402
 from sudoku.imgio import imread  # noqa: E402
 
 
-def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(dataset.ROOT, "mixed", "image1005.jpg")
-    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "results", "test_video.mp4")
+def frames(src, n=200):
+    """Yield the n simulated 640x480 camera frames of the photo `src`."""
     img = imread(src)
     h0, w0 = img.shape[:2]
     W, H = 640, 480
@@ -28,11 +27,8 @@ def main():
         q = np.float32([[w0 * 0.2, h0 * 0.2], [w0 * 0.8, h0 * 0.8]])
     gc = q.mean(0) + [w0 // 3, h0 // 3]
     gsize = float(np.ptp(q[:, 1]))
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    vw = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*"mp4v"), 20, (W, H))
     f = 900.0
     K = np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1]])
-    n = 200
     for i in range(n):
         t = i / n * 2 * np.pi
         ax, ay, az = 0.35 * np.sin(t), 0.3 * np.sin(2 * t + 1), 0.25 * np.sin(t + 0.5)
@@ -51,8 +47,17 @@ def main():
         light = 0.75 + 0.25 * np.sin(3 * t)
         xx = np.linspace(0, 1, W)[None, :, None]
         fr = np.clip(fr * (light - 0.3 * xx * (np.sin(t) > 0)), 0, 255).astype(np.uint8)
-        if 60 < i < 80:
+        if 0.3 * n < i < 0.4 * n:
             fr = cv2.GaussianBlur(fr, (0, 0), 1.5)
+        yield fr
+
+
+def main():
+    src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(dataset.ROOT, "mixed", "image1005.jpg")
+    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "results", "test_video.mp4")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    vw = cv2.VideoWriter(out, cv2.VideoWriter_fourcc(*"mp4v"), 20, (640, 480))
+    for fr in frames(src):
         vw.write(fr)
     vw.release()
     print("written", out)
