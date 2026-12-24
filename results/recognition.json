@@ -2,81 +2,81 @@
   "v2_test (printed)": [
     {
       "method": "template_font",
-      "digit_acc": 0.9081455805892548,
-      "printed_acc": 0.9081455805892548,
+      "digit_acc": 0.8500866551126517,
+      "printed_acc": 0.8500866551126517,
       "handwritten_acc": null,
-      "cell_acc": 0.9666666666666667,
-      "grid_acc": 0.25,
-      "ms_per_digit": 0.027615854603785576
+      "cell_acc": 0.945679012345679,
+      "grid_acc": 0.15,
+      "ms_per_digit": 0.0075907934279668896
     },
     {
       "method": "template_train",
-      "digit_acc": 0.9480069324090121,
-      "printed_acc": 0.9480069324090121,
+      "digit_acc": 0.9133448873483535,
+      "printed_acc": 0.9133448873483535,
       "handwritten_acc": null,
-      "cell_acc": 0.9808641975308642,
-      "grid_acc": 0.425,
-      "ms_per_digit": 0.01707957150411358
+      "cell_acc": 0.9682098765432099,
+      "grid_acc": 0.25,
+      "ms_per_digit": 0.0067712940694965845
     },
     {
       "method": "hog_svm",
-      "digit_acc": 0.9939341421143848,
-      "printed_acc": 0.9939341421143848,
+      "digit_acc": 0.9852686308492201,
+      "printed_acc": 0.9852686308492201,
       "handwritten_acc": null,
-      "cell_acc": 0.9972222222222222,
-      "grid_acc": 0.9,
-      "ms_per_digit": 17.164671235109324
+      "cell_acc": 0.9938271604938271,
+      "grid_acc": 0.775,
+      "ms_per_digit": 5.215884287119944
     },
     {
       "method": "cnn",
       "digit_acc": 0.9991334488734835,
       "printed_acc": 0.9991334488734835,
       "handwritten_acc": null,
-      "cell_acc": 0.9990740740740741,
-      "grid_acc": 0.925,
-      "ms_per_digit": 0.6643118436869551
+      "cell_acc": 0.9987654320987654,
+      "grid_acc": 0.9,
+      "ms_per_digit": 0.3397023006951138
     }
   ],
   "v2_mixed_test (printed+handwritten)": [
     {
       "method": "template_font",
-      "digit_acc": 0.5605525216832637,
-      "printed_acc": 0.8633928571428572,
-      "handwritten_acc": 0.39036628198695433,
-      "cell_acc": 0.5385802469135802,
+      "digit_acc": 0.5556242274412856,
+      "printed_acc": 0.8551604509973981,
+      "handwritten_acc": 0.3898223715794527,
+      "cell_acc": 0.5549382716049382,
       "grid_acc": 0.0,
-      "ms_per_digit": 0.016803416721774114
+      "ms_per_digit": 0.007089047850430822
     },
     {
       "method": "template_train",
-      "digit_acc": 0.8294249919691615,
-      "printed_acc": 0.9169642857142857,
-      "handwritten_acc": 0.7802308078273958,
-      "cell_acc": 0.7969135802469136,
-      "grid_acc": 0.0,
-      "ms_per_digit": 0.013698460854329061
+      "digit_acc": 0.8303461063040791,
+      "printed_acc": 0.9219427580225499,
+      "handwritten_acc": 0.7796447431589054,
+      "cell_acc": 0.8293209876543209,
+      "grid_acc": 0.025,
+      "ms_per_digit": 0.006164991664061293
     },
     {
       "method": "hog_svm",
-      "digit_acc": 0.943784131063283,
-      "printed_acc": 0.975,
-      "handwritten_acc": 0.9262418464626192,
-      "cell_acc": 0.9067901234567901,
-      "grid_acc": 0.025,
-      "ms_per_digit": 17.34001667906225
+      "digit_acc": 0.9555006180469716,
+      "printed_acc": 0.98959236773634,
+      "handwritten_acc": 0.9366298607777245,
+      "cell_acc": 0.9543209876543209,
+      "grid_acc": 0.1,
+      "ms_per_digit": 5.049769235924531
     },
     {
       "method": "cnn",
-      "digit_acc": 0.9778348859620944,
-      "printed_acc": 0.9839285714285714,
-      "handwritten_acc": 0.9744104365278474,
-      "cell_acc": 0.9395061728395062,
-      "grid_acc": 0.35,
-      "ms_per_digit": 0.7293259565216761
+      "digit_acc": 0.9873300370828183,
+      "printed_acc": 0.9991326973113617,
+      "handwritten_acc": 0.9807969275084013,
+      "cell_acc": 0.9861111111111112,
+      "grid_acc": 0.3,
+      "ms_per_digit": 0.35240328945541854
     }
   ],
   "kind": {
-    "hog+colour svm": 0.9804047542563443,
-    "cnn kind head": 0.982653389013813
+    "hog+colour svm": 0.9913473423980222,
+    "cnn kind head": 0.9913473423980222
   }
 }

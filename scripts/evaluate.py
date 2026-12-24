@@ -156,6 +156,22 @@ def run_speed(out, sets):
     print("speed", out["speed"], flush=True)
 
 
+def _single_thread():
+    import torch
+    cv2.setNumThreads(1)
+    torch.set_num_threads(1)
+
+
+def _run_job(rec, dewarp, paths, gt):
+    _single_thread()
+    return run_set(SudokuReader(rec, dewarp=dewarp), paths, gt)
+
+
+def _verification_job(paths):
+    _single_thread()
+    return verification_test(SudokuReader("cnn"), paths, np.random.default_rng(0))
+
+
 def main():
     gt = dataset.outlines()
     sets = {"v2_test": dataset.split("v2_test"), "v2_mixed_test": dataset.split("v2_mixed_test"),
@@ -180,23 +196,21 @@ def main():
         run_speed(out, sets)
         write(out)
         return
-    out = {"end_to_end": {}, "speed": {}}
-    for rec in ("cnn", "hog_svm", "template_train", "template_font"):
-        reader = SudokuReader(rec)
-        for sname, paths in sets.items():
-            r, rows = run_set(reader, paths, gt)
-            out["end_to_end"][f"{rec} | {sname}"] = r
-            print(rec, sname, {k: round(v, 4) for k, v in r.items()}, flush=True)
-            if rec == "cnn":
-                out.setdefault("per_image", {})[sname] = rows
-    for dw in (False, True):   # the default is "auto" (the cnn rows above)
-        reader = SudokuReader("cnn", dewarp=dw)
-        for sname, paths in sets.items():
-            r, _ = run_set(reader, paths, gt)
-            out["end_to_end"][f"cnn dewarp={'always' if dw else 'off'} | {sname}"] = r
-            print("dewarp", dw, sname, {k: round(v, 4) for k, v in r.items()}, flush=True)
-    reader = SudokuReader("cnn")
-    out["verification"] = verification_test(reader, sets["v2_mixed_test"], np.random.default_rng(0))
+    from joblib import Parallel, delayed
+    settings = [(rec, "auto") for rec in ("cnn", "hog_svm", "template_train", "template_font")]
+    settings += [("cnn", False), ("cnn", True)]      # the default is "auto" (the first cnn setting)
+    jobs = [(rec, dw, sname) for rec, dw in settings for sname in sets]
+    n_jobs = max(1, (os.cpu_count() or 2) // 2)
+    results = Parallel(n_jobs=n_jobs, batch_size=1)(
+        [delayed(_run_job)(rec, dw, sets[sname], gt) for rec, dw, sname in jobs]
+        + [delayed(_verification_job)(sets["v2_mixed_test"])])
+    out = {"end_to_end": {}, "speed": {}, "per_image": {}, "verification": results.pop()}
+    for (rec, dw, sname), (r, rows) in zip(jobs, results):
+        label = rec if dw == "auto" else f"{rec} dewarp={'always' if dw else 'off'}"
+        out["end_to_end"][f"{label} | {sname}"] = r
+        print(label, sname, {k: round(v, 4) for k, v in r.items()}, flush=True)
+        if label == "cnn":
+            out["per_image"][sname] = rows
     print("verification", out["verification"], flush=True)
     if "--no-speed" not in sys.argv:
         run_speed(out, sets)
